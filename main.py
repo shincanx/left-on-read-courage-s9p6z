@@ -37,7 +37,7 @@ Behaviour:
   variable, read inline where the path is built.
 - The program writes exactly the final sentence to entry.txt inside
   that directory, encoded as UTF-8, with no extra lines around it.
-- It creates the output directory if the harness has not already.
+- It trusts the harness to provide that directory, as the kit specifies.
 - It prints nothing and takes no arguments, keeping the run boring in
   every way except the sentence itself.
 
@@ -60,7 +60,6 @@ def main() -> None:
     if not 1 <= len(ENTRY_TEXT) <= 240:
         raise ValueError("entry text outside the 1-240 character gate")
     output_path = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt")
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as handle:
         handle.write(ENTRY_TEXT)
 
